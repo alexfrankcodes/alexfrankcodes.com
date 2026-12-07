@@ -1,14 +1,13 @@
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
-import type { Metadata } from "next";
-import { Bricolage_Grotesque } from "next/font/google";
+import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import "./globals.css";
 
 const geist = localFont({
   src: "./fonts/GeistVF.woff",
-  variable: "--font-body",
+  variable: "--font-sans",
   display: "swap",
 });
 
@@ -18,11 +17,8 @@ const geistMono = localFont({
   display: "swap",
 });
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
+const DESCRIPTION =
+  "Alex Frank is a software engineer at Southwest Airlines, building the crew scheduling applications that more than 25,000 pilots and flight attendants depend on every day.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://alexfrankcodes.com"),
@@ -30,14 +26,14 @@ export const metadata: Metadata = {
     default: "Alex Frank | Software Engineer",
     template: "%s | Alex Frank",
   },
-  description: "The personal website of Software Engineer Alexander Frank.",
+  description: DESCRIPTION,
   alternates: {
     canonical: "/",
   },
   manifest: "/site.webmanifest",
   openGraph: {
     title: "Alex Frank | Software Engineer",
-    description: "The personal website of Software Engineer Alexander Frank.",
+    description: DESCRIPTION,
     url: "https://alexfrankcodes.com",
     siteName: "alexfrankcodes.com",
     locale: "en_US",
@@ -46,8 +42,15 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Alex Frank | Software Engineer",
-    description: "The personal website of Software Engineer Alexander Frank.",
+    description: DESCRIPTION,
   },
+};
+
+// mirrors --background in globals.css so the browser chrome matches the page
+export const viewport: Viewport = {
+  // Dark is the default whatever the system setting, so the browser
+  // chrome matches it.
+  themeColor: "#111215",
 };
 
 export default function RootLayout({
@@ -57,16 +60,20 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geist.variable} ${geistMono.variable} ${bricolage.variable} antialiased bg-background text-foreground`}
-      >
+      <body className={`${geist.variable} ${geistMono.variable} antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
-          themes={["dark", "light"]}
+          themes={["light", "dark"]}
           enableSystem
           disableTransitionOnChange
         >
+          <a
+            href="#content"
+            className="btn btn-primary sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-4 focus-visible:top-4 focus-visible:z-50"
+          >
+            Skip to content
+          </a>
           {children}
           <Analytics />
           <SpeedInsights />

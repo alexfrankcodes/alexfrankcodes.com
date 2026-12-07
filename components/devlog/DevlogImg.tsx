@@ -15,7 +15,7 @@ export function createDevlogImg(projectSlug: string, postSlug: string) {
     const dims = getDevlogImageDimensions(projectSlug, postSlug, src);
     const url = `/devlog/${projectSlug}/${postSlug}/${src}`;
     const isSvg = src.toLowerCase().endsWith(".svg");
-    const className = "w-full h-auto rounded-lg border border-border";
+    const className = "h-auto w-full rounded-md border border-border";
 
     return (
       <figure className="my-8">
@@ -41,7 +41,7 @@ export function createDevlogImg(projectSlug: string, postSlug: string) {
           />
         )}
         {caption ? (
-          <figcaption className="mt-2 text-center font-mono text-xs text-muted">
+          <figcaption className="mt-2 text-center text-sm text-muted">
             {caption}
           </figcaption>
         ) : null}

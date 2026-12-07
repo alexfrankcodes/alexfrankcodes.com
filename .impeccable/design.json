@@ -1,0 +1,575 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T17:21:51.510Z",
+  "title": "Design System: alexfrankcodes.com",
+  "extensions": {
+    "colorMeta": {
+      "background": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "rgb(255 255 255)",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(27% 0.000 0)",
+          "oklch(39% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(62% 0.000 0)",
+          "oklch(74% 0.000 0)",
+          "oklch(85% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "canonical": "rgb(245 246 248)",
+        "tonalRamp": [
+          "oklch(15% 0.002 265)",
+          "oklch(27% 0.002 265)",
+          "oklch(39% 0.002 265)",
+          "oklch(50% 0.003 265)",
+          "oklch(62% 0.003 265)",
+          "oklch(74% 0.002 265)",
+          "oklch(85% 0.002 265)",
+          "oklch(95% 0.002 265)"
+        ]
+      },
+      "border": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(226 229 234)",
+        "tonalRamp": [
+          "oklch(15% 0.004 261)",
+          "oklch(27% 0.005 261)",
+          "oklch(39% 0.006 261)",
+          "oklch(50% 0.007 261)",
+          "oklch(62% 0.007 261)",
+          "oklch(74% 0.006 261)",
+          "oklch(85% 0.005 261)",
+          "oklch(95% 0.004 261)"
+        ]
+      },
+      "border-strong": {
+        "role": "neutral",
+        "displayName": "Strong Hairline",
+        "canonical": "rgb(196 201 209)",
+        "tonalRamp": [
+          "oklch(15% 0.007 260)",
+          "oklch(27% 0.009 260)",
+          "oklch(39% 0.010 260)",
+          "oklch(50% 0.012 260)",
+          "oklch(62% 0.011 260)",
+          "oklch(74% 0.010 260)",
+          "oklch(85% 0.008 260)",
+          "oklch(95% 0.007 260)"
+        ]
+      },
+      "control-border": {
+        "role": "neutral",
+        "displayName": "Control Edge",
+        "canonical": "rgb(138 145 158)",
+        "tonalRamp": [
+          "oklch(15% 0.012 263)",
+          "oklch(27% 0.015 263)",
+          "oklch(39% 0.017 263)",
+          "oklch(50% 0.020 263)",
+          "oklch(62% 0.019 263)",
+          "oklch(74% 0.017 263)",
+          "oklch(85% 0.014 263)",
+          "oklch(95% 0.012 263)"
+        ]
+      },
+      "foreground": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "rgb(17 20 26)",
+        "tonalRamp": [
+          "oklch(15% 0.007 264)",
+          "oklch(27% 0.009 264)",
+          "oklch(39% 0.011 264)",
+          "oklch(50% 0.012 264)",
+          "oklch(62% 0.012 264)",
+          "oklch(74% 0.010 264)",
+          "oklch(85% 0.009 264)",
+          "oklch(95% 0.007 264)"
+        ]
+      },
+      "body": {
+        "role": "neutral",
+        "displayName": "Body",
+        "canonical": "rgb(51 57 67)",
+        "tonalRamp": [
+          "oklch(15% 0.011 261)",
+          "oklch(27% 0.013 261)",
+          "oklch(39% 0.016 261)",
+          "oklch(50% 0.018 261)",
+          "oklch(62% 0.018 261)",
+          "oklch(74% 0.015 261)",
+          "oklch(85% 0.013 261)",
+          "oklch(95% 0.011 261)"
+        ]
+      },
+      "muted-foreground": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "canonical": "rgb(94 102 115)",
+        "tonalRamp": [
+          "oklch(15% 0.013 260)",
+          "oklch(27% 0.016 260)",
+          "oklch(39% 0.019 260)",
+          "oklch(50% 0.022 260)",
+          "oklch(62% 0.021 260)",
+          "oklch(74% 0.018 260)",
+          "oklch(85% 0.015 260)",
+          "oklch(95% 0.013 260)"
+        ]
+      },
+      "accent": {
+        "role": "primary",
+        "displayName": "Cobalt",
+        "canonical": "rgb(31 79 209)",
+        "tonalRamp": [
+          "oklch(15% 0.117 264)",
+          "oklch(27% 0.144 264)",
+          "oklch(39% 0.171 264)",
+          "oklch(50% 0.196 264)",
+          "oklch(62% 0.191 264)",
+          "oklch(74% 0.164 264)",
+          "oklch(85% 0.139 264)",
+          "oklch(95% 0.117 264)"
+        ]
+      },
+      "accent-foreground": {
+        "role": "primary",
+        "displayName": "On-accent",
+        "canonical": "rgb(255 255 255)",
+        "tonalRamp": [
+          "oklch(15% 0.000 0)",
+          "oklch(27% 0.000 0)",
+          "oklch(39% 0.000 0)",
+          "oklch(50% 0.000 0)",
+          "oklch(62% 0.000 0)",
+          "oklch(74% 0.000 0)",
+          "oklch(85% 0.000 0)",
+          "oklch(95% 0.000 0)"
+        ]
+      },
+      "danger": {
+        "role": "tertiary",
+        "displayName": "Error Red",
+        "canonical": "rgb(180 35 24)",
+        "tonalRamp": [
+          "oklch(15% 0.103 30)",
+          "oklch(27% 0.126 30)",
+          "oklch(39% 0.150 30)",
+          "oklch(50% 0.172 30)",
+          "oklch(62% 0.168 30)",
+          "oklch(74% 0.144 30)",
+          "oklch(85% 0.122 30)",
+          "oklch(95% 0.103 30)"
+        ]
+      },
+      "background-dark": {
+        "role": "neutral",
+        "displayName": "Ground (dark theme)",
+        "canonical": "rgb(17 18 21)",
+        "tonalRamp": [
+          "oklch(15% 0.004 271)",
+          "oklch(27% 0.004 271)",
+          "oklch(39% 0.005 271)",
+          "oklch(50% 0.006 271)",
+          "oklch(62% 0.006 271)",
+          "oklch(74% 0.005 271)",
+          "oklch(85% 0.004 271)",
+          "oklch(95% 0.004 271)"
+        ]
+      },
+      "surface-dark": {
+        "role": "neutral",
+        "displayName": "Surface (dark theme)",
+        "canonical": "rgb(25 27 31)",
+        "tonalRamp": [
+          "oklch(15% 0.005 264)",
+          "oklch(27% 0.006 264)",
+          "oklch(39% 0.007 264)",
+          "oklch(50% 0.008 264)",
+          "oklch(62% 0.008 264)",
+          "oklch(74% 0.007 264)",
+          "oklch(85% 0.006 264)",
+          "oklch(95% 0.005 264)"
+        ]
+      },
+      "border-dark": {
+        "role": "neutral",
+        "displayName": "Hairline (dark theme)",
+        "canonical": "rgb(42 45 52)",
+        "tonalRamp": [
+          "oklch(15% 0.008 267)",
+          "oklch(27% 0.009 267)",
+          "oklch(39% 0.011 267)",
+          "oklch(50% 0.013 267)",
+          "oklch(62% 0.012 267)",
+          "oklch(74% 0.011 267)",
+          "oklch(85% 0.009 267)",
+          "oklch(95% 0.008 267)"
+        ]
+      },
+      "border-strong-dark": {
+        "role": "neutral",
+        "displayName": "Strong Hairline (dark theme)",
+        "canonical": "rgb(70 75 85)",
+        "tonalRamp": [
+          "oklch(15% 0.010 264)",
+          "oklch(27% 0.012 264)",
+          "oklch(39% 0.015 264)",
+          "oklch(50% 0.017 264)",
+          "oklch(62% 0.017 264)",
+          "oklch(74% 0.014 264)",
+          "oklch(85% 0.012 264)",
+          "oklch(95% 0.010 264)"
+        ]
+      },
+      "control-border-dark": {
+        "role": "neutral",
+        "displayName": "Control Edge (dark theme)",
+        "canonical": "rgb(107 114 128)",
+        "tonalRamp": [
+          "oklch(15% 0.013 264)",
+          "oklch(27% 0.016 264)",
+          "oklch(39% 0.019 264)",
+          "oklch(50% 0.022 264)",
+          "oklch(62% 0.022 264)",
+          "oklch(74% 0.019 264)",
+          "oklch(85% 0.016 264)",
+          "oklch(95% 0.013 264)"
+        ]
+      },
+      "foreground-dark": {
+        "role": "neutral",
+        "displayName": "Ink (dark theme)",
+        "canonical": "rgb(240 242 245)",
+        "tonalRamp": [
+          "oklch(15% 0.003 258)",
+          "oklch(27% 0.003 258)",
+          "oklch(39% 0.004 258)",
+          "oklch(50% 0.004 258)",
+          "oklch(62% 0.004 258)",
+          "oklch(74% 0.004 258)",
+          "oklch(85% 0.003 258)",
+          "oklch(95% 0.003 258)"
+        ]
+      },
+      "body-dark": {
+        "role": "neutral",
+        "displayName": "Body (dark theme)",
+        "canonical": "rgb(200 205 213)",
+        "tonalRamp": [
+          "oklch(15% 0.007 260)",
+          "oklch(27% 0.009 260)",
+          "oklch(39% 0.010 260)",
+          "oklch(50% 0.012 260)",
+          "oklch(62% 0.011 260)",
+          "oklch(74% 0.010 260)",
+          "oklch(85% 0.008 260)",
+          "oklch(95% 0.007 260)"
+        ]
+      },
+      "muted-foreground-dark": {
+        "role": "neutral",
+        "displayName": "Muted (dark theme)",
+        "canonical": "rgb(150 157 168)",
+        "tonalRamp": [
+          "oklch(15% 0.010 259)",
+          "oklch(27% 0.012 259)",
+          "oklch(39% 0.015 259)",
+          "oklch(50% 0.017 259)",
+          "oklch(62% 0.017 259)",
+          "oklch(74% 0.014 259)",
+          "oklch(85% 0.012 259)",
+          "oklch(95% 0.010 259)"
+        ]
+      },
+      "accent-dark": {
+        "role": "primary",
+        "displayName": "Periwinkle (dark theme)",
+        "canonical": "rgb(147 178 255)",
+        "tonalRamp": [
+          "oklch(15% 0.065 267)",
+          "oklch(27% 0.081 267)",
+          "oklch(39% 0.096 267)",
+          "oklch(50% 0.110 267)",
+          "oklch(62% 0.107 267)",
+          "oklch(74% 0.092 267)",
+          "oklch(85% 0.078 267)",
+          "oklch(95% 0.065 267)"
+        ]
+      },
+      "accent-foreground-dark": {
+        "role": "primary",
+        "displayName": "On-accent (dark theme)",
+        "canonical": "rgb(13 22 48)",
+        "tonalRamp": [
+          "oklch(15% 0.030 267)",
+          "oklch(27% 0.037 267)",
+          "oklch(39% 0.044 267)",
+          "oklch(50% 0.050 267)",
+          "oklch(62% 0.049 267)",
+          "oklch(74% 0.042 267)",
+          "oklch(85% 0.036 267)",
+          "oklch(95% 0.030 267)"
+        ]
+      },
+      "danger-dark": {
+        "role": "tertiary",
+        "displayName": "Error Red (dark theme)",
+        "canonical": "rgb(255 138 128)",
+        "tonalRamp": [
+          "oklch(15% 0.081 26)",
+          "oklch(27% 0.100 26)",
+          "oklch(39% 0.118 26)",
+          "oklch(50% 0.136 26)",
+          "oklch(62% 0.133 26)",
+          "oklch(74% 0.114 26)",
+          "oklch(85% 0.097 26)",
+          "oklch(95% 0.081 26)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The name, the homepage's only h1. 2.25rem below 640px, 3rem from 640px."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The h1 of a devlog page. 1.875rem below 640px, 2.25rem from 640px."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section headings, devlog entry titles, and the contact email."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "The role line under the name."
+      },
+      "item": {
+        "displayName": "Item",
+        "purpose": "The h3 of an experience entry or a project."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "All running text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, form labels, text links in link rows, and the active nav item."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Dates, technology lists, hints, the footer, breadcrumbs, and inactive nav items."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Code blocks and inline code, the only use of Geist Mono."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "state-color",
+        "value": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+        "purpose": "Color, background, border, and underline changes on hover."
+      },
+      {
+        "name": "nav-marker",
+        "value": "300ms cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The section nav marker's transform and height; the only authored motion in the interface itself."
+      },
+      {
+        "name": "anchor-scroll",
+        "value": "scroll-behavior: smooth",
+        "purpose": "In-page anchor jumps; set to auto under prefers-reduced-motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "0.01ms",
+        "purpose": "Transition and animation duration under prefers-reduced-motion: reduce."
+      },
+      {
+        "name": "signature-effects",
+        "value": "canvas, requestAnimationFrame, CSS transition",
+        "purpose": "The contour field, the contour glow, the confetti burst, and the 400ms drawn email underline. All of them stop under prefers-reduced-motion: the canvases draw one still frame, the confetti does not fire, and the underline appears at once."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "pinned",
+        "value": "(min-width: 1024px) and (min-height: 600px)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The filled action: the resume download and the form submit.",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><polyline points=\"7 10 12 15 17 10\"/><line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\"/></svg>Download resume</a>",
+      "css": ".ds-btn-primary { display: inline-flex; height: 40px; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border-radius: 6px; border: 1px solid; padding: 0 16px; font-family: var(--font-sans), system-ui, sans-serif; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; text-decoration: none; cursor: pointer; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-primary:disabled { cursor: not-allowed; opacity: 0.6; } .ds-btn-primary:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; } .ds-btn-primary { border-color: transparent; background-color: rgb(var(--accent)); color: rgb(var(--accent-foreground)); } .ds-btn-primary:hover { background-color: rgb(var(--accent) / 0.9); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "The outlined action: Email me, opening the mentorship form, and repeats of the primary action.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect width=\"20\" height=\"16\" x=\"2\" y=\"4\" rx=\"2\"/><path d=\"m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7\"/></svg>Email me</a>",
+      "css": ".ds-btn-secondary { display: inline-flex; height: 40px; align-items: center; justify-content: center; gap: 8px; white-space: nowrap; border-radius: 6px; border: 1px solid; padding: 0 16px; font-family: var(--font-sans), system-ui, sans-serif; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; text-decoration: none; cursor: pointer; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1), border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-btn-secondary:disabled { cursor: not-allowed; opacity: 0.6; } .ds-btn-secondary:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; } .ds-btn-secondary { border-color: rgb(var(--control-border)); background-color: rgb(var(--background)); color: rgb(var(--foreground)); } .ds-btn-secondary:hover { background-color: rgb(var(--surface)); }"
+    },
+    {
+      "name": "Theme Toggle",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "The borderless 36px icon button that switches between light and dark.",
+      "html": "<button type=\"button\" class=\"ds-icon-btn\" aria-label=\"Switch between light and dark theme\"><svg xmlns=\"http://www.w3.org/2000/svg\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z\"/></svg></button>",
+      "css": ".ds-icon-btn { display: inline-flex; height: 36px; width: 36px; align-items: center; justify-content: center; border: 0; border-radius: 6px; background-color: transparent; color: rgb(var(--muted-foreground)); cursor: pointer; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), background-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-icon-btn:hover { background-color: rgb(var(--surface)); color: rgb(var(--foreground)); } .ds-icon-btn:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }"
+    },
+    {
+      "name": "External Link",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "A text link that leaves the site, with the up-right arrow; ink at rest and accent on hover.",
+      "html": "<a class=\"ds-link\" href=\"#\">GitHub<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/></svg></a>",
+      "css": ".ds-link { display: inline-flex; align-items: center; gap: 4px; font-family: var(--font-sans), system-ui, sans-serif; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: rgb(var(--foreground)); text-decoration: underline; text-decoration-color: rgb(var(--border-strong)); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1), text-decoration-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-link:hover { color: rgb(var(--accent)); text-decoration-color: rgb(var(--accent)); } .ds-link svg { flex-shrink: 0; } .ds-link:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }"
+    },
+    {
+      "name": "Contact Email Link",
+      "kind": "custom",
+      "refersTo": "text-link",
+      "description": "The title-sized email address in Contact, the one link with an accent underline at rest.",
+      "html": "<a class=\"ds-email-link\" href=\"#\">alexfrankcodes@gmail.com</a>",
+      "css": ".ds-email-link { font-family: var(--font-sans), system-ui, sans-serif; font-size: 1.5rem; line-height: 2rem; font-weight: 600; letter-spacing: -0.025em; overflow-wrap: break-word; color: rgb(var(--foreground)); text-decoration: none; padding-bottom: 0.2em; background-image: linear-gradient(rgb(var(--accent)), rgb(var(--accent))), linear-gradient(rgb(var(--accent) / 0.35), rgb(var(--accent) / 0.35)); background-repeat: no-repeat; background-position: left bottom, left bottom; background-size: 0% 2px, 100% 2px; transition: color 150ms ease, background-size 400ms cubic-bezier(0.22, 1, 0.36, 1); } .ds-email-link:hover, .ds-email-link:focus-visible { color: rgb(var(--accent)); background-size: 100% 2px, 100% 2px; } .ds-email-link:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; } @media (prefers-reduced-motion: reduce) { .ds-email-link { transition: none; } }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "A labelled input with the control-edge border; the second example shows the error state.",
+      "html": "<div class=\"ds-field-group\"><label class=\"ds-field-label\" for=\"ds-name\">Name</label><input class=\"ds-field\" id=\"ds-name\" type=\"text\"></div><div class=\"ds-field-group\"><label class=\"ds-field-label\" for=\"ds-email\">Email</label><input class=\"ds-field\" id=\"ds-email\" type=\"email\" aria-invalid=\"true\"><p class=\"ds-field-error\">Email is required.</p></div>",
+      "css": ".ds-field-group { max-width: 32rem; margin-bottom: 20px; font-family: var(--font-sans), system-ui, sans-serif; } .ds-field-label { display: block; margin-bottom: 6px; font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; color: rgb(var(--foreground)); } .ds-field { display: block; width: 100%; border: 1px solid rgb(var(--control-border)); border-radius: 6px; background-color: rgb(var(--background)); padding: 8px 12px; font: inherit; font-size: 0.875rem; line-height: 1.25rem; color: rgb(var(--foreground)); transition: border-color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-field:hover { border-color: rgb(var(--muted-foreground)); } .ds-field:focus-visible { border-color: rgb(var(--accent)); outline: 2px solid rgb(var(--accent)); outline-offset: 0; } .ds-field[aria-invalid=\"true\"], .ds-field[aria-invalid=\"true\"]:focus-visible { border-color: rgb(var(--danger)); } .ds-field-error { margin: 6px 0 0; font-size: 0.875rem; line-height: 1.25rem; color: rgb(var(--danger)); }"
+    },
+    {
+      "name": "Checkbox",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "The native checkbox with the accent as its fill.",
+      "html": "<label class=\"ds-checkbox\"><input type=\"checkbox\" checked>Resume review</label>",
+      "css": ".ds-checkbox { display: flex; align-items: center; gap: 10px; cursor: pointer; font-family: var(--font-sans), system-ui, sans-serif; font-size: 1rem; line-height: 1.5rem; color: rgb(var(--body)); } .ds-checkbox input { height: 16px; width: 16px; flex-shrink: 0; margin: 0; cursor: pointer; accent-color: rgb(var(--accent)); } .ds-checkbox input:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }"
+    },
+    {
+      "name": "Section Nav",
+      "kind": "nav",
+      "refersTo": "nav-link",
+      "description": "The homepage section list on a hairline rail, with a 2px accent marker beside the current section.",
+      "html": "<nav class=\"ds-section-nav\" aria-label=\"Sections\"><ul><li class=\"ds-section-nav-marker\" aria-hidden=\"true\"></li><li><a href=\"#\">About</a></li><li><a href=\"#\" aria-current=\"location\">Experience</a></li><li><a href=\"#\">Working with</a></li><li><a href=\"#\">Building</a></li></ul></nav>",
+      "css": ".ds-section-nav ul { position: relative; margin: 0; padding: 0; list-style: none; border-left: 1px solid rgb(var(--border)); font-family: var(--font-sans), system-ui, sans-serif; font-size: 0.875rem; line-height: 1.25rem; } .ds-section-nav a { display: block; padding: 4px 0 4px 16px; color: rgb(var(--muted-foreground)); text-decoration: none; transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1); } .ds-section-nav a:hover { color: rgb(var(--foreground)); } .ds-section-nav a[aria-current] { font-weight: 500; color: rgb(var(--foreground)); } .ds-section-nav-marker { position: absolute; left: -1px; top: 0; width: 2px; height: 28px; border-radius: 9999px; background-color: rgb(var(--accent)); transform: translateY(28px); transition: transform 300ms cubic-bezier(0.16, 1, 0.3, 1), height 300ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-section-nav a:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }"
+    },
+    {
+      "name": "Code Block",
+      "kind": "custom",
+      "refersTo": "code-block",
+      "description": "A fenced code block on devlog pages: surface fill, hairline border, Geist Mono.",
+      "html": "<pre class=\"ds-code-block\"><code>const pinned = \"(min-width: 1024px) and (min-height: 600px)\";</code></pre>",
+      "css": ".ds-code-block { margin: 24px 0; overflow-x: auto; border: 1px solid rgb(var(--border)); border-radius: 6px; background-color: rgb(var(--surface)); padding: 16px; font-size: 0.875rem; line-height: 1.625; color: rgb(var(--foreground)); } .ds-code-block code { font-family: var(--font-mono), ui-monospace, monospace; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Category Standard, Played Straight",
+    "overview": "This is the conventional developer's personal site, built carefully and without a concept laid on top of it. A neutral ground in light and dark, one sans family, one blue accent, and hairline rules carry the whole page. A handful of touches carried over from the previous site give it its character: a slow field of contour lines behind the identity column, a confetti burst on \"100% free\", a contour glow on the mentorship button and on a project under the pointer, and an underline that draws itself under the contact email. Alex asked for these back on 2026-12-06 after seeing the page without them. Beyond those there is no illustration, no gradient, and no shadow.\n\nThe page is dense with text and calm in tone. Hierarchy comes from size, weight, and three steps of neutral text color, and structure comes from whitespace and 1px lines. The visitor is usually a recruiter deciding quickly, so the name, the role, and the resume and email actions sit together and stay in view on a wide screen.\n\nThe site opens in dark whatever the visitor's system setting, and the theme toggle switches to light. (Dark by default at Alex's request, 2026-12-07.) Every color is a CSS custom property stored as a space-separated RGB triplet in `app/globals.css`, with a `.dark` override, so the light and dark values in the frontmatter above are two states of one token and components never hard-code either.",
+    "keyCharacteristics": [
+      "Neutral ground in light and dark, with a slight cool tint toward the accent hue.",
+      "One accent, cobalt in light and periwinkle in dark, spent on the primary action, the nav marker, links, and focus.",
+      "One sans family (Geist) at three weights, with Geist Mono only for code.",
+      "Hairline borders, 6px control corners, no drop shadows, no gradients.",
+      "Two columns on wide screens with a pinned identity column, and one 36rem column below that.",
+      "One piece of authored interface motion: the section nav marker.",
+      "Signature effects kept from the previous site: the contour field behind the identity column, the confetti on \"100% free\", the contour glow on the mentorship button and on a project under the pointer, and the underline that draws itself under the contact email."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "There is one accent hue, and it marks things the visitor can act on or the place they are: the primary button, the nav marker, links, focus, and form selection. It is never a background for a section, a heading color, or decoration. The site's own mark is one exception: the icon tile is cobalt, and the social image sets the domain in cobalt. The signature effects are the other: \"100% free\" is set in accent, and one contour level in the field and the glow is drawn in accent. The same action never appears as a primary button twice in one view, which is why the resume button in Contact steps down to the outlined style while the pinned column is showing its own.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tinted Neutral Rule",
+        "body": "Every neutral leans slightly toward the accent hue (OKLCH hue 258 to 271, chroma 0.003 to 0.023) and none is a pure grey except the white ground. This tint is deliberate and is fixed at the values in the frontmatter. A new neutral takes one of these values and does not add chroma.",
+        "section": "colors"
+      },
+      {
+        "name": "The Theme Accent Rule",
+        "body": "The accent is chosen per theme for contrast and is never shared across themes. Always reference the `accent` token, and never paste cobalt into a dark surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Control Edge Rule",
+        "body": "Anything the visitor types into or presses that is defined by its outline uses `control-border`, which reaches 3:1 against the ground (3.17:1 in light, 3.87:1 in dark). `border` and `border-strong` are below 3:1 (`border-strong` is 1.66:1 in light) and are for dividers and decoration only.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Family Rule",
+        "body": "Geist carries every piece of interface and reading text. Geist Mono appears only where the content is code.",
+        "section": "typography"
+      },
+      {
+        "name": "The Weight and Size Rule",
+        "body": "Hierarchy is made from three weights (400, 500, 600), size, and the three text colors. The built system has no uppercase text, no letter-spaced labels, and no small label sitting above a heading.",
+        "section": "typography"
+      },
+      {
+        "name": "The Pinned Column Rule",
+        "body": "The identity column pins only when the whole column fits on screen. Do not pin it on width alone, and do not add content to it without checking a 1024 by 600 window, the shortest in which it pins.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Rule",
+        "body": "Nothing is lifted. Hover and focus change color, border, or fill, and never add a shadow or move the element. A project entry's hover plate is a fill and a hairline, in keeping with this rule.",
+        "section": "elevation"
+      },
+      {
+        "name": "The One Focus Rule",
+        "body": "Every interactive element shows the same focus treatment: a 2px solid accent outline offset by 2px, on keyboard focus only. No component removes or restyles it, apart from fields, which pull it flush to the border.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do take every color from the tokens, so a surface works in both themes without extra work.",
+      "Do use `control-border` for the edge of anything typed into or pressed, and keep `border` and `border-strong` for hairlines.",
+      "Do show an action as a primary button only once in a view, and step a repeat of it down to the secondary style.",
+      "Do separate sections with space (48px, or 96px from 1024px) and entries with 40px, and use a hairline only where a boundary needs to be seen.",
+      "Do build hierarchy from Geist at 400, 500, and 600, with ink, body, and muted text colors.",
+      "Do underline text links in copy and in link rows at rest, and mark links that leave the site with the up-right arrow.",
+      "Do check any change to the identity column at 1024 by 600, the shortest window in which it pins.",
+      "Do keep interface transitions to 150ms color changes that answer the visitor's own action, and honor reduced motion.",
+      "Do keep the signature effects, and check the contour field in both themes whenever the ground or ink color changes."
+    ],
+    "donts": [
+      "Don't add a themed concept, decorative effects beyond the signature effects, entrance animation on sections, or scale and lift on hover.",
+      "Don't add drop shadows, gradients, or blurred overlays.",
+      "Don't wrap sections, experience entries, or projects in cards at rest; the project hover plate is the only boxed state.",
+      "Don't use the accent as a section background, a heading color, or decoration, and don't introduce a second accent hue.",
+      "Don't use cobalt on the dark ground, where it measures 2.76:1.",
+      "Don't set interface or reading text in Geist Mono, and don't add another typeface.",
+      "Don't add uppercase or letter-spaced labels above headings.",
+      "Don't push the neutrals further toward blue or back to pure grey.",
+      "Don't pin the identity column on width alone."
+    ]
+  }
+}

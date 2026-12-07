@@ -79,13 +79,16 @@ export default async function DevlogPostPage({ params }: Props) {
           { label: post.title },
         ]}
       />
-      <h1 className="font-display text-3xl font-semibold tracking-tight">
+      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
         {post.title}
       </h1>
-      <time dateTime={post.date} className="mt-3 block font-mono text-xs text-muted">
+      <time
+        dateTime={post.date}
+        className="mt-3 block text-sm tabular-nums text-muted"
+      >
         {formatDevlogDate(post.date)}
       </time>
-      <div className="prose prose-sm sm:prose-base mt-10 max-w-none">
+      <div className="prose mt-10 max-w-none">
         <MdxContent
           source={post.content}
           components={getDevlogMdxComponents(project.slug, post.slug)}

@@ -11,6 +11,7 @@ interface ContourState {
   field: Float32Array;
   t: number;
   mouseAmp: number;
+  frame: number;
 }
 
 // the element marked data-contour-peak, rasterized in its computed font and
@@ -77,11 +78,17 @@ const contourSketch: SketchDef<ContourState> = {
       field: new Float32Array(gw * gh),
       t: Math.random() * 100,
       mouseAmp: 0,
+      frame: 0,
     };
   },
   step(ctx, s, w, h, colors, mouse) {
     s.t += 0.0028;
     s.mouseAmp += ((mouse.active ? 1 : 0) - s.mouseAmp) * 0.06;
+    // The field can be on screen for the whole visit, and its drift moves
+    // well under a pixel per frame, so it only redraws every other frame
+    // unless the pointer's hill is up and needs to track the cursor.
+    s.frame++;
+    if (s.frame % 2 === 0 && s.mouseAmp < 0.01) return;
     ctx.fillStyle = `rgb(${colors.bg})`;
     ctx.fillRect(0, 0, w, h);
 
@@ -117,23 +124,20 @@ const contourSketch: SketchDef<ContourState> = {
   },
 };
 
+/* The field sits behind the identity column. In the single-column layout
+   it is a band across the top of the page that has faded out before the
+   first section heading; in the two-column layout it
+   covers the left half, and stays put with the column when that pins. The
+   .contour-mask rules in globals.css fade it out before it reaches the
+   reading column. */
 const ContourField = () => {
   const canvasRef = useSketchCanvas(contourSketch);
   return (
     <div
-      className="absolute inset-x-0 top-0 -z-10 h-[70svh] pointer-events-none select-none"
+      className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[30rem] select-none lg:right-1/2 lg:h-[36rem] pinned:fixed pinned:bottom-0 pinned:h-auto"
       aria-hidden="true"
     >
-      <canvas
-        ref={canvasRef}
-        className="w-full h-full"
-        style={{
-          maskImage:
-            "linear-gradient(to bottom, black 78%, transparent 100%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, black 78%, transparent 100%)",
-        }}
-      />
+      <canvas ref={canvasRef} className="contour-mask h-full w-full" />
     </div>
   );
 };

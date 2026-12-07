@@ -1,4 +1,4 @@
-// Shared marching-squares contour math used by both the hero ContourField
+// Shared marching-squares contour math used by both the identity-column ContourField
 // and the smaller CardContourGlow sketch.
 
 // smooth value noise on an integer lattice, third axis used as time

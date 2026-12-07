@@ -1,6 +1,6 @@
-import Header from "@/components/Header";
-import Hero from "@/components/Hero";
+import Sidebar from "@/components/Sidebar";
 import About from "@/components/About";
+import Experience from "@/components/Experience";
 import WorkingWith from "@/components/WorkingWith";
 import Building from "@/components/Building";
 import Mentorship from "@/components/Mentorship";
@@ -41,17 +41,22 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
       />
       <ContourField />
-      <div className="mx-auto max-w-column px-6">
-        <Header />
-        <main>
-          <Hero />
-          <About />
-          <WorkingWith />
-          <Building />
-          <Mentorship />
-          <Contact />
-        </main>
-        <Footer />
+      {/* Below the two-column layout everything shares one 36rem measure. */}
+      <div className="mx-auto max-w-[39rem] px-6 lg:max-w-page lg:px-16">
+        <div className="lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-16">
+          <Sidebar />
+          <div className="lg:pt-[var(--column-pad)]">
+            <main id="content">
+              <About />
+              <Experience />
+              <WorkingWith />
+              <Building />
+              <Mentorship />
+              <Contact />
+            </main>
+            <Footer />
+          </div>
+        </div>
       </div>
     </div>
   );

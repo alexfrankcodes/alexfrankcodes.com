@@ -7,14 +7,14 @@ interface Crumb {
 
 export function DevlogBreadcrumb({ crumbs }: { crumbs: Crumb[] }) {
   return (
-    <nav aria-label="Breadcrumb" className="mb-8 font-mono text-xs text-muted">
+    <nav aria-label="Breadcrumb" className="mb-8 text-sm text-muted">
       <ol className="flex flex-wrap items-center gap-2">
         {crumbs.map((crumb, i) => (
           <li key={i} className="flex items-center gap-2">
             {crumb.href ? (
               <Link
                 href={crumb.href}
-                className="hover:text-foreground transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded"
+                className="underline decoration-border-strong underline-offset-4 transition-colors duration-150 hover:text-foreground hover:decoration-accent"
               >
                 {crumb.label}
               </Link>

@@ -15,7 +15,7 @@ interface GlowState {
 const LEVELS = 8;
 const ACCENT_LEVEL = 4;
 
-// a smaller, softer version of the hero's contour sketch (no text-peak
+// a smaller version of the identity column's contour sketch (no text-peak
 // plateau) used as a hover/ambient glow behind smaller UI elements.
 // `cellSize` controls the marching-squares grid resolution — small targets
 // (e.g. a text link) need a finer grid than a full card or the field is too
@@ -67,9 +67,9 @@ function makeGlowSketch(cellSize: number): SketchDef<GlowState> {
         colors,
         levels: LEVELS,
         accentLevel: ACCENT_LEVEL,
-        accentOpacity: 0.4,
-        baseOpacityHigh: 0.14,
-        baseOpacityLow: 0.07,
+        accentOpacity: 0.55,
+        baseOpacityHigh: 0.24,
+        baseOpacityLow: 0.13,
       });
     },
   };

@@ -3,19 +3,11 @@
 import { FormEvent, useState } from "react";
 import { MAX_RESUME_SIZE_BYTES } from "@/lib/mentorshipValidation";
 
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "submitting" | "error";
 
-const inputClasses =
-  "w-full rounded-md border border-border bg-surface px-3 py-2 text-sm text-foreground placeholder:text-muted focus:outline-none focus-visible:ring-2 focus-visible:ring-accent";
+const labelClasses = "mb-1.5 block text-sm font-medium text-foreground";
 
-const labelClasses =
-  "block font-mono text-xs uppercase tracking-wide text-muted mb-1.5";
-
-const checkboxLabelClasses =
-  "flex items-center gap-2.5 text-sm text-foreground cursor-pointer";
-
-const fileInputClasses =
-  "w-full text-sm text-muted file:mr-3 file:cursor-pointer file:rounded-md file:border file:border-border file:bg-surface file:px-3 file:py-1.5 file:font-mono file:text-xs file:uppercase file:tracking-wide file:text-foreground file:transition-colors file:duration-150 hover:file:border-accent hover:file:text-accent";
+const errorClasses = "mt-1.5 text-sm text-danger";
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -31,30 +23,26 @@ const CHECKBOX_OPTIONS: CheckboxOption[] = [
 ];
 
 const Checkbox = ({ name, label }: CheckboxOption) => (
-  <label className={checkboxLabelClasses}>
-    <span className="relative flex h-4 w-4 shrink-0 items-center justify-center">
-      <input
-        type="checkbox"
-        name={name}
-        className="peer absolute inset-0 h-4 w-4 cursor-pointer appearance-none"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none h-4 w-4 rounded-[3px] border border-border bg-surface transition-colors duration-150 peer-checked:border-accent peer-checked:bg-accent peer-focus-visible:ring-2 peer-focus-visible:ring-accent peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-background"
-      />
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 16 16"
-        className="pointer-events-none absolute h-2.5 w-2.5 fill-none stroke-background stroke-[2.5] opacity-0 transition-opacity duration-150 peer-checked:opacity-100"
-      >
-        <path d="M3 8.5L6.5 12L13 4.5" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </span>
+  <label className="flex cursor-pointer items-center gap-2.5">
+    <input
+      type="checkbox"
+      name={name}
+      className="h-4 w-4 shrink-0 cursor-pointer accent-accent"
+    />
     {label}
   </label>
 );
 
-const MentorshipForm = () => {
+const Optional = () => (
+  <span className="font-normal text-muted"> (optional)</span>
+);
+
+interface MentorshipFormProps {
+  /* called once the request has been accepted by the server */
+  onSent: () => void;
+}
+
+const MentorshipForm = ({ onSent }: MentorshipFormProps) => {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [nameError, setNameError] = useState("");
@@ -72,20 +60,27 @@ const MentorshipForm = () => {
 
     const form = event.currentTarget;
     const formData = new FormData(form);
+    const focusField = (fieldName: string) => {
+      const field = form.elements.namedItem(fieldName);
+      if (field instanceof HTMLElement) field.focus();
+    };
 
     const name = String(formData.get("name") ?? "").trim();
     if (!name) {
       setNameError("Name is required.");
+      focusField("name");
       return;
     }
 
     const email = String(formData.get("email") ?? "").trim();
     if (!email) {
       setEmailError("Email is required.");
+      focusField("email");
       return;
     }
     if (!EMAIL_PATTERN.test(email)) {
       setEmailError("Enter a valid email address.");
+      focusField("email");
       return;
     }
 
@@ -94,12 +89,14 @@ const MentorshipForm = () => {
     const advice = formData.get("advice") === "on";
     if (!resumeReview && !coaching && !advice) {
       setCheckboxError("Select at least one option.");
+      focusField(CHECKBOX_OPTIONS[0].name);
       return;
     }
 
     const resume = formData.get("resume");
     if (resume instanceof File && resume.size > MAX_RESUME_SIZE_BYTES) {
       setFileError("Resume must be under 4MB.");
+      focusField("resume");
       return;
     }
 
@@ -123,31 +120,27 @@ const MentorshipForm = () => {
             body?.errors?.name ||
             body?.errors?.email ||
             body?.errors?._global ||
-            "Something went wrong. Please try again or email me directly."
+            "Your request couldn't be sent. Try again in a moment."
         );
         setStatus("error");
         return;
       }
 
-      setStatus("success");
+      onSent();
     } catch {
       setErrorMessage(
-        "Something went wrong. Please try again or email me directly."
+        "Your request couldn't be sent. Try again in a moment."
       );
       setStatus("error");
     }
   };
 
-  if (status === "success") {
-    return (
-      <p className="fade-rise mt-6 text-muted leading-relaxed">
-        Thanks — I&apos;ll get back to you soon.
-      </p>
-    );
-  }
-
   return (
-    <form onSubmit={handleSubmit} className="fade-rise mt-6 max-w-lg space-y-5" noValidate>
+    <form
+      onSubmit={handleSubmit}
+      className="mt-8 max-w-lg space-y-5 border-t border-border pt-8"
+      noValidate
+    >
       <div
         className="absolute -left-[9999px] h-px w-px overflow-hidden"
         aria-hidden="true"
@@ -165,11 +158,14 @@ const MentorshipForm = () => {
           name="name"
           type="text"
           required
+          autoFocus
+          autoComplete="name"
+          aria-invalid={nameError ? true : undefined}
           aria-describedby={nameError ? "name-error" : undefined}
-          className={inputClasses}
+          className="field"
         />
         {nameError && (
-          <p className="mt-1.5 text-sm text-red-400" id="name-error">
+          <p className={errorClasses} id="name-error">
             {nameError}
           </p>
         )}
@@ -184,11 +180,13 @@ const MentorshipForm = () => {
           name="email"
           type="email"
           required
+          autoComplete="email"
+          aria-invalid={emailError ? true : undefined}
           aria-describedby={emailError ? "email-error" : undefined}
-          className={inputClasses}
+          className="field"
         />
         {emailError && (
-          <p className="mt-1.5 text-sm text-red-400" id="email-error">
+          <p className={errorClasses} id="email-error">
             {emailError}
           </p>
         )}
@@ -202,7 +200,7 @@ const MentorshipForm = () => {
           ))}
         </div>
         {checkboxError && (
-          <p className="mt-1.5 text-sm text-red-400" id="checkbox-error">
+          <p className={errorClasses} id="checkbox-error">
             {checkboxError}
           </p>
         )}
@@ -210,55 +208,63 @@ const MentorshipForm = () => {
 
       <div>
         <label htmlFor="goals" className={labelClasses}>
-          What are you looking for? (optional)
+          What are you looking for?
+          <Optional />
         </label>
-        <textarea id="goals" name="goals" rows={3} className={inputClasses} />
+        <textarea id="goals" name="goals" rows={3} className="field" />
       </div>
 
       <div>
         <label htmlFor="skills" className={labelClasses}>
-          Describe your current skills (optional)
+          Describe your current skills
+          <Optional />
         </label>
-        <textarea id="skills" name="skills" rows={3} className={inputClasses} />
+        <textarea id="skills" name="skills" rows={3} className="field" />
       </div>
 
       <div>
         <label htmlFor="resume" className={labelClasses}>
-          Resume (optional, PDF/DOC/DOCX, max 4MB)
+          Resume
+          <Optional />
         </label>
         <input
           id="resume"
           name="resume"
           type="file"
           accept=".pdf,.doc,.docx"
-          aria-describedby={fileError ? "file-error" : undefined}
-          className={fileInputClasses}
+          aria-invalid={fileError ? true : undefined}
+          aria-describedby={fileError ? "file-error resume-hint" : "resume-hint"}
+          className="block w-full text-sm text-muted file:mr-3 file:h-9 file:cursor-pointer file:rounded-md file:border file:border-solid file:border-control file:bg-background file:px-3 file:text-sm file:font-medium file:text-foreground file:transition-colors file:duration-150 hover:file:bg-surface"
         />
+        <p className="mt-1.5 text-sm text-muted" id="resume-hint">
+          PDF, DOC, or DOCX, up to 4MB.
+        </p>
         {fileError && (
-          <p className="mt-1.5 text-sm text-red-400" id="file-error">
+          <p className={errorClasses} id="file-error">
             {fileError}
           </p>
         )}
       </div>
 
       {status === "error" && errorMessage && (
-        <p className="text-sm text-red-400" role="alert">
+        <p className="text-sm text-danger" role="alert">
           {errorMessage}{" "}
           <a
             href="mailto:alexfrankcodes@gmail.com?subject=Mentorship Request"
-            className="underline"
+            className="font-medium underline underline-offset-4"
           >
-            Email me directly ↗
+            Or email me directly
           </a>
+          .
         </p>
       )}
 
       <button
         type="submit"
         disabled={status === "submitting"}
-        className="font-mono text-sm text-foreground hover:text-accent transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent rounded disabled:opacity-50"
+        className="btn btn-primary"
       >
-        {status === "submitting" ? "Sending…" : "Submit request →"}
+        {status === "submitting" ? "Sending…" : "Send request"}
       </button>
     </form>
   );

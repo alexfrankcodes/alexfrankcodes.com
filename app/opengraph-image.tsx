@@ -3,14 +3,25 @@ import { ImageResponse } from "next/og";
 export const runtime = "edge";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "Alex Frank — Software Engineer";
+export const alt = "Alex Frank, software engineer at Southwest Airlines";
 
-const BACKGROUND = "rgb(10, 13, 18)";
-const FOREGROUND = "rgb(231, 235, 242)";
-const MUTED = "rgb(139, 149, 166)";
-const ACCENT = "rgb(52, 211, 153)";
+// mirror the light theme tokens in globals.css
+const BACKGROUND = "rgb(255, 255, 255)";
+const FOREGROUND = "rgb(17, 20, 26)";
+const BODY = "rgb(51, 57, 67)";
+const BORDER = "rgb(226, 229, 234)";
+const ACCENT = "rgb(31, 79, 209)";
 
-export default function Image() {
+// Static instances cut from GeistVF.woff: the image renderer cannot read
+// variable fonts, and without these it falls back to a different typeface.
+const loadFont = (file: URL) => fetch(file).then((res) => res.arrayBuffer());
+
+export default async function Image() {
+  const [regular, semiBold] = await Promise.all([
+    loadFont(new URL("./fonts/Geist-Regular.ttf", import.meta.url)),
+    loadFont(new URL("./fonts/Geist-SemiBold.ttf", import.meta.url)),
+  ]);
+
   return new ImageResponse(
     (
       <div
@@ -19,67 +30,56 @@ export default function Image() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "center",
+          justifyContent: "space-between",
           padding: "80px",
           backgroundColor: BACKGROUND,
-          position: "relative",
+          fontFamily: "Geist",
         }}
       >
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 6,
-            backgroundColor: ACCENT,
-          }}
-        />
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 14,
-            fontSize: 26,
-            color: ACCENT,
-            letterSpacing: 4,
-            textTransform: "uppercase",
-          }}
-        >
+        <div style={{ display: "flex", flexDirection: "column" }}>
           <div
             style={{
-              width: 14,
-              height: 14,
-              borderRadius: "50%",
-              backgroundColor: ACCENT,
+              display: "flex",
+              fontSize: 128,
+              fontWeight: 600,
+              color: FOREGROUND,
+              letterSpacing: -4,
+              lineHeight: 1,
             }}
-          />
+          >
+            Alex Frank
+          </div>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 44,
+              color: BODY,
+              marginTop: 32,
+            }}
+          >
+            Software engineer at Southwest Airlines
+          </div>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            fontSize: 30,
+            fontWeight: 600,
+            color: ACCENT,
+            borderTop: `2px solid ${BORDER}`,
+            paddingTop: 32,
+          }}
+        >
           alexfrankcodes.com
-        </div>
-        <div
-          style={{
-            display: "flex",
-            fontSize: 108,
-            fontWeight: 700,
-            color: FOREGROUND,
-            marginTop: 28,
-            letterSpacing: -2,
-          }}
-        >
-          Alex Frank
-        </div>
-        <div
-          style={{
-            display: "flex",
-            fontSize: 36,
-            color: MUTED,
-            marginTop: 16,
-          }}
-        >
-          Full-stack software engineer
         </div>
       </div>
     ),
-    { ...size }
+    {
+      ...size,
+      fonts: [
+        { name: "Geist", data: regular, weight: 400, style: "normal" },
+        { name: "Geist", data: semiBold, weight: 600, style: "normal" },
+      ],
+    }
   );
 }

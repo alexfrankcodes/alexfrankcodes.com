@@ -47,38 +47,38 @@ export default async function DevlogProjectPage({ params }: Props) {
       <DevlogBreadcrumb
         crumbs={[{ label: "Devlog", href: "/devlog" }, { label: project.title }]}
       />
-      <h1 className="font-display text-3xl font-semibold tracking-tight">
+      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
         {project.title}
       </h1>
-      <p className="mt-3 max-w-column text-muted leading-relaxed">
-        {project.description}
-      </p>
+      <p className="mt-3 max-w-lg leading-relaxed">{project.description}</p>
 
-      <ul className="mt-10 space-y-8">
-        {posts.length === 0 ? (
-          <li className="text-muted">No entries yet.</li>
-        ) : (
-          posts.map((post) => (
-            <li
-              key={post.slug}
-              className="border-b border-border pb-8 last:border-0"
-            >
-              <time dateTime={post.date} className="font-mono text-xs text-muted">
+      {posts.length === 0 ? (
+        <p className="mt-10 border-t border-border pt-8 text-muted">
+          No entries yet.
+        </p>
+      ) : (
+        <ul className="mt-10 border-t border-border">
+          {posts.map((post) => (
+            <li key={post.slug} className="border-b border-border py-8">
+              <time
+                dateTime={post.date}
+                className="text-sm tabular-nums text-muted"
+              >
                 {formatDevlogDate(post.date)}
               </time>
-              <h2 className="mt-2 font-display text-xl font-semibold tracking-tight">
+              <h2 className="mt-2 text-xl font-semibold tracking-tight">
                 <Link
                   href={`/devlog/${project.slug}/${post.slug}`}
-                  className="hover:text-accent transition-colors duration-200"
+                  className="transition-colors duration-150 hover:text-accent"
                 >
                   {post.title}
                 </Link>
               </h2>
-              <p className="mt-2 text-muted leading-relaxed">{post.summary}</p>
+              <p className="mt-2 leading-relaxed">{post.summary}</p>
             </li>
-          ))
-        )}
-      </ul>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

@@ -7,7 +7,7 @@ interface DevlogYouTubeProps {
 // comment for why video files themselves never live in the repo.
 export function YouTube({ id, title }: DevlogYouTubeProps) {
   return (
-    <div className="relative my-8 aspect-video overflow-hidden rounded-lg border border-border">
+    <div className="relative my-8 aspect-video overflow-hidden rounded-md border border-border">
       <iframe
         src={`https://www.youtube-nocookie.com/embed/${id}`}
         title={title}

@@ -1,17 +1,22 @@
-import { skills } from "@/data/skills";
+import { skillGroups } from "@/data/skills";
 import { SECTION_IDS } from "@/data/navigation";
 import Section from "@/components/Section";
 
 const WorkingWith = () => (
   <Section id={SECTION_IDS.workingWith} title="Working with">
-    <ul className="flex flex-wrap gap-x-6 gap-y-3 font-mono text-sm">
-      {skills.map((skill) => (
-        <li key={skill} className="text-foreground">
-          {skill}
-        </li>
+    <dl className="space-y-5">
+      {skillGroups.map((group) => (
+        <div
+          key={group.id}
+          className="sm:grid sm:grid-cols-[11rem_1fr] sm:gap-x-6"
+        >
+          <dt className="font-medium text-foreground">{group.label}</dt>
+          <dd className="mt-1 leading-relaxed sm:mt-0">
+            {group.skills.join(", ")}
+          </dd>
+        </div>
       ))}
-      <li className="text-muted">...and more!</li>
-    </ul>
+    </dl>
   </Section>
 );
 

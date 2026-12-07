@@ -1,9 +1,22 @@
 export interface NavItem {
+  /* the id of the homepage section this item scrolls to */
   id: string;
   label: string;
-  href: string;
-  /* set true to keep the item in data but hide it from the rendered nav */
-  hidden?: boolean;
+}
+
+export interface ExperienceEntry {
+  id: string;
+  title: string;
+  organization: string;
+  /* absent = undated, e.g. a degree */
+  period?: string;
+  points: string[];
+}
+
+export interface SkillGroup {
+  id: string;
+  label: string;
+  skills: string[];
 }
 
 export interface BuildingProject {
@@ -13,7 +26,7 @@ export interface BuildingProject {
   technologies: string[];
   /* public/ path to the project's app icon; absent = title stands alone */
   icon?: string;
-  /* absent link = not live yet; rendered as "Coming soon" */
+  /* an absent link is simply not rendered */
   github?: string;
   devLog?: string;
   demo?: string;

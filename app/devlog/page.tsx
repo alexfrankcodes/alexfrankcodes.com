@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getAllDevlogPosts, getDevlogProjects, formatDevlogDate } from "@/lib/devlog";
 
 const DESCRIPTION =
-  "Process notes from projects Alex is building — decisions, dead ends, and how things actually got made.";
+  "Process notes from projects Alex is building: decisions, dead ends, and how things actually got made.";
 
 export const metadata: Metadata = {
   title: "Devlog",
@@ -28,45 +28,45 @@ export default function DevlogIndexPage() {
 
   return (
     <div>
-      <h1 className="font-mono text-xs uppercase tracking-[0.25em] text-accent mb-10">
+      <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
         Devlog
       </h1>
+      <p className="mt-3 max-w-lg leading-relaxed">
+        Process notes from projects in progress: decisions, dead ends, and how
+        things actually got made.
+      </p>
       {posts.length === 0 ? (
-        <div className="fade-rise">
-          <p className="font-display text-3xl font-semibold tracking-tight text-foreground">
-            Coming Soon!
-          </p>
-          <p className="mt-3 max-w-md text-muted leading-relaxed">
-            Process notes from projects in progress — decisions, dead ends, and
-            how things actually got made. First entries are on the way.
-          </p>
-        </div>
+        <p className="mt-10 border-t border-border pt-8 text-muted">
+          No entries yet. The first ones are on the way.
+        </p>
       ) : (
-        <ul className="space-y-8">
+        <ul className="mt-10 border-t border-border">
           {posts.map((post) => (
             <li
               key={`${post.projectSlug}/${post.slug}`}
-              className="border-b border-border pb-8 last:border-0"
+              className="border-b border-border py-8"
             >
-              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 font-mono text-xs text-muted">
-                <time dateTime={post.date}>{formatDevlogDate(post.date)}</time>
-                <span aria-hidden="true">·</span>
+              <p className="text-sm text-muted">
+                <time dateTime={post.date} className="tabular-nums">
+                  {formatDevlogDate(post.date)}
+                </time>{" "}
+                in{" "}
                 <Link
                   href={`/devlog/${post.projectSlug}`}
-                  className="hover:text-foreground transition-colors duration-200"
+                  className="link"
                 >
                   {projectTitle(post.projectSlug)}
                 </Link>
-              </div>
-              <h2 className="mt-2 font-display text-xl font-semibold tracking-tight">
+              </p>
+              <h2 className="mt-2 text-xl font-semibold tracking-tight">
                 <Link
                   href={`/devlog/${post.projectSlug}/${post.slug}`}
-                  className="hover:text-accent transition-colors duration-200"
+                  className="transition-colors duration-150 hover:text-accent"
                 >
                   {post.title}
                 </Link>
               </h2>
-              <p className="mt-2 text-muted leading-relaxed">{post.summary}</p>
+              <p className="mt-2 leading-relaxed">{post.summary}</p>
             </li>
           ))}
         </ul>

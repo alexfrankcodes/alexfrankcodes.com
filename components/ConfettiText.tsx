@@ -8,7 +8,7 @@ interface ConfettiTextProps {
 }
 
 // Rainbow tuned per theme: bright pastels read well on the dark grounds,
-// deeper tones hold up on the light ones. Each includes the theme accent's hue.
+// deeper tones hold up on the light ones.
 const RAINBOW_DARK = [
   "248,113,113", // coral
   "251,191,36", // amber
@@ -41,14 +41,15 @@ const ConfettiText = ({ children, className }: ConfettiTextProps) => {
     if (now - lastBurst.current < 350) return;
     lastBurst.current = now;
 
-    const colors = document.documentElement.classList.contains("light")
-      ? RAINBOW_LIGHT
-      : RAINBOW_DARK;
+    const colors = document.documentElement.classList.contains("dark")
+      ? RAINBOW_DARK
+      : RAINBOW_LIGHT;
 
     for (let i = 0; i < 18; i++) {
       const p = document.createElement("span");
       const w = 3 + Math.random() * 4;
       const h = 2 + Math.random() * 3;
+      const isDot = Math.random() < 0.3;
       p.style.cssText = [
         "position:absolute",
         `left:${10 + Math.random() * 80}%`,
@@ -56,7 +57,7 @@ const ConfettiText = ({ children, className }: ConfettiTextProps) => {
         `width:${w}px`,
         `height:${h}px`,
         `background:rgba(${colors[i % colors.length]},${0.7 + Math.random() * 0.3})`,
-        `border-radius:${Math.random() < 0.3 ? "50%" : "1px"}`,
+        `border-radius:${isDot ? "50%" : "1px"}`,
         "pointer-events:none",
       ].join(";");
       p.setAttribute("aria-hidden", "true");
